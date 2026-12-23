@@ -1,1 +1,0 @@
-document.addEventListener('click',e=>{const b=e.target.closest('.like');if(!b)return;const n=b.querySelector('span');const liked=b.classList.toggle('liked');n.textContent=String(Math.max(0,Number(n.textContent)+(liked?1:-1)));b.firstChild.textContent=liked?'♥ ':'♡ ';});

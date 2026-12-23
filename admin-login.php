@@ -1,0 +1,5 @@
+<?php
+require dirname(__DIR__).'/app/bootstrap.php';$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){check_csrf();$u=trim($_POST['username']??'');$p=$_POST['password']??'';$hash=setting('ADMIN_PASSWORD_HASH');if($u===setting('ADMIN_USERNAME','iceman')&&$hash&&password_verify($p,$hash)){session_regenerate_id(true);$_SESSION['admin_id']=1;$_SESSION['admin_name']=$u;header('Location: /admin.php');exit;} $error='Invalid username or password.';}
+$pageTitle='Admin login';require dirname(__DIR__).'/app/header.php';?>
+<section class="form-panel narrow"><span class="eyebrow">STORE MANAGEMENT</span><h1>Admin login</h1><?php if($error):?><div class="alert"><?=e($error)?></div><?php endif;?><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf())?>"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn primary">Sign in</button></form></section><?php require dirname(__DIR__).'/app/footer.php';?>

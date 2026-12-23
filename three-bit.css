@@ -1,0 +1,18 @@
+#three-bit-widget{font-family:system-ui,-apple-system,Segoe UI,sans-serif;position:relative;z-index:9999}
+#three-bit-widget .tb-launch{position:fixed;right:18px;bottom:18px;border:1px solid #6ddcff;background:#071b2b;color:#eafaff;border-radius:999px;padding:13px 19px;font-weight:800;box-shadow:0 8px 28px #00101dcc;cursor:pointer}
+#three-bit-widget .tb-launch span{color:#56e39a;font-size:10px;margin-left:5px}
+#three-bit-widget .tb-panel{position:fixed;right:18px;bottom:76px;width:min(350px,calc(100vw - 36px));height:440px;max-height:70vh;background:#071522;color:#eaf6ff;border:1px solid #27617b;border-radius:16px;box-shadow:0 18px 55px #0009;overflow:hidden;display:flex;flex-direction:column}
+#three-bit-widget .tb-panel[hidden]{display:none}
+#three-bit-widget header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(110deg,#092b42,#07516a);border-bottom:1px solid #27617b}
+#three-bit-widget header strong,#three-bit-widget header small{display:block}
+#three-bit-widget header small{font-size:11px;color:#b6d8e8;margin-top:3px}
+#three-bit-widget .tb-close{border:0;background:transparent;color:white;font-size:25px;cursor:pointer}
+#three-bit-widget .tb-messages{padding:13px;overflow:auto;flex:1}
+#three-bit-widget .tb-messages p{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+#three-bit-widget .tb-bot{background:#102e40;color:#e8f8ff;margin:0 0 10px}
+#three-bit-widget .tb-user{background:#075b78;color:white;margin:0 0 10px auto}
+#three-bit-widget .tb-form{display:flex;gap:7px;padding:10px;border-top:1px solid #24495c}
+#three-bit-widget .tb-form input{min-width:0;flex:1;background:#0c2636;color:white;border:1px solid #31566a;border-radius:9px;padding:11px}
+#three-bit-widget .tb-form button{background:#36b8df;color:#04202d;border:0;border-radius:9px;padding:0 13px;font-weight:800}
+#three-bit-widget .tb-form button:disabled{opacity:.55}
+#three-bit-widget .tb-note{padding:0 12px 10px;color:#9bb9c8;font-size:10px}

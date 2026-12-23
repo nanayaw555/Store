@@ -1,0 +1,50 @@
+CREATE TABLE IF NOT EXISTS products (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(140) NOT NULL,
+  description TEXT NOT NULL,
+  price DECIMAL(12,2) NOT NULL,
+  image_url VARCHAR(500) NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS listings (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  seller_name VARCHAR(100) NOT NULL,
+  seller_contact VARCHAR(100) NOT NULL,
+  title VARCHAR(140) NOT NULL,
+  description TEXT NOT NULL,
+  asking_price DECIMAL(12,2) NOT NULL,
+  status ENUM('pending','approved','rejected','sold') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS listing_images (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  listing_id BIGINT UNSIGNED NOT NULL,
+  file_path VARCHAR(255) NOT NULL,
+  FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_ref VARCHAR(32) NOT NULL UNIQUE,
+  customer_name VARCHAR(100) NOT NULL,
+  customer_contact VARCHAR(100) NOT NULL,
+  item_type ENUM('product','listing') NOT NULL,
+  item_id BIGINT UNSIGNED NOT NULL,
+  item_name VARCHAR(140) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  momo_reference VARCHAR(100) NULL,
+  proof_path VARCHAR(255) NULL,
+  payment_status ENUM('pending','verified','rejected') NOT NULL DEFAULT 'pending',
+  order_status ENUM('pending','in_progress','completed','cancelled') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(80) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

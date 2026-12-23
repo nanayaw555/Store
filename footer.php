@@ -1,1 +1,0 @@
-</main><footer class="footer">© <?= date('Y') ?> ICEMAN STORE · Independent eFootball-inspired marketplace. Not affiliated with Konami.</footer><script src="/assets/app.js" defer></script></body></html>
